@@ -769,7 +769,7 @@ func (hs *serverHandshakeStateTLS13) sendServerParameters() error {
 	c.out.setTrafficSecret(hs.suite, QUICEncryptionLevelHandshake, serverSecret)
 
 	if c.quic != nil {
-		if c.hand.Len() != 0 {
+		if c.handLen() != 0 {
 			c.sendAlert(alertUnexpectedMessage)
 		}
 		c.quicSetWriteSecret(QUICEncryptionLevelHandshake, hs.suite.id, serverSecret)
@@ -907,7 +907,7 @@ func (hs *serverHandshakeStateTLS13) sendServerFinished() error {
 	c.out.setTrafficSecret(hs.suite, QUICEncryptionLevelApplication, serverSecret)
 
 	if c.quic != nil {
-		if c.hand.Len() != 0 {
+		if c.handLen() != 0 {
 			// TODO: Handle this in setTrafficSecret?
 			c.sendAlert(alertUnexpectedMessage)
 		}
